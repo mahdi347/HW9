@@ -1,0 +1,38 @@
+
+library IEEE;
+use IEEE.std_logic_1164.all;
+
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity tb_behavioral_1bit_adder is
+end tb_behavioral_1bit_adder;
+
+architecture Behavioral of tb_behavioral_1bit_adder is
+    component behavioral_1bit_adder
+        Port (
+            a    : in  STD_LOGIC;
+            b    : in  STD_LOGIC;
+            cin  : in  STD_LOGIC;
+            sum  : out STD_LOGIC;
+            cout : out STD_LOGIC
+        );
+    end component;
+
+    signal a, b, cin, sum, cout : STD_LOGIC;
+begin
+    uut: behavioral_1bit_adder port map (a => a, b => b, cin => cin, sum => sum, cout => cout);
+
+    stimulus: process
+    begin
+        a <= '0'; b <= '0'; cin <= '0'; wait for 10 ns;
+        a <= '0'; b <= '0'; cin <= '1'; wait for 10 ns;
+        a <= '0'; b <= '1'; cin <= '0'; wait for 10 ns;
+        a <= '0'; b <= '1'; cin <= '1'; wait for 10 ns;
+        a <= '1'; b <= '0'; cin <= '0'; wait for 10 ns;
+        a <= '1'; b <= '0'; cin <= '1'; wait for 10 ns;
+        a <= '1'; b <= '1'; cin <= '0'; wait for 10 ns;
+        a <= '1'; b <= '1'; cin <= '1'; wait for 10 ns;
+        wait;
+    end process;
+end Behavioral;
